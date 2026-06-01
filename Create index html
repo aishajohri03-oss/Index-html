@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC Restaurant — Full Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0e0e0e;
+    --dark: #1a1a1a;
+    --card: #212121;
+    --border: #2e2e2e;
+    --gold: #e8b84b;
+    --gold-light: #f5d07a;
+    --red: #d93025;
+    --white: #f0ece3;
+    --muted: #9a9080;
+    --section-gap: 3.5rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #1a0a00 0%, #0e0e0e 60%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,184,75,.15), transparent 70%);
+  }
+  .hero-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(4rem, 12vw, 9rem);
+    letter-spacing: .08em;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 60px rgba(232,184,75,.3);
+  }
+  .hero-sub {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    letter-spacing: .5em;
+    text-transform: uppercase;
+    font-size: .8rem;
+    color: var(--muted);
+    margin-top: .6rem;
+  }
+  .hero-divider {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto 0;
+  }
+
+  /* ── STICKY NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(14,14,14,.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: .75rem 1rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    display: inline-block;
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing: .12em;
+    font-size: .9rem;
+    color: var(--muted);
+    text-decoration: none;
+    margin: 0 .9rem;
+    transition: color .25s;
+  }
+  .nav a:hover { color: var(--gold); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ── CHAPTER ── */
+  .chapter {
+    padding: var(--section-gap) 0 0;
+  }
+  .chapter-header {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .chapter-header::before, .chapter-header::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border));
+  }
+  .chapter-header::after {
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+  .chapter-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    letter-spacing: .18em;
+    color: var(--gold);
+    white-space: nowrap;
+    padding: .3rem 1.2rem;
+    border: 1px solid var(--gold);
+    position: relative;
+  }
+  .chapter-title::before, .chapter-title::after {
+    content: '◆';
+    position: absolute; top: 50%; transform: translateY(-50%);
+    color: var(--gold); font-size: .6rem;
+  }
+  .chapter-title::before { left: -1rem; }
+  .chapter-title::after { right: -1rem; }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+
+  /* ── ITEM CARD ── */
+  .item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.1rem 1.2rem;
+    display: flex; flex-direction: column;
+    gap: .35rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .item:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .item-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .item-desc {
+    font-size: .78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .item-price {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: .06em;
+    margin-top: auto;
+    padding-top: .4rem;
+  }
+  .item-price span { color: var(--muted); font-size: .85rem; }
+
+  /* ── PRICE TAG (badge style) ── */
+  .badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing: .06em;
+    font-size: .9rem;
+    padding: .1rem .5rem;
+    border-radius: 3px;
+  }
+
+  /* ── TIERED PRICE ROW ── */
+  .tier-row {
+    display: flex; flex-wrap: wrap; gap: .5rem;
+    margin-top: .4rem;
+  }
+  .tier {
+    text-align: center;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: .25rem .65rem;
+    min-width: 56px;
+  }
+  .tier-label { font-size: .65rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .tier-price { font-family: 'Bebas Neue', cursive; font-size: 1rem; color: var(--gold); }
+
+  /* ── SINGLE-PRICE LIST (fries, beverages) ── */
+  .list-section { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; }
+  .list-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: .7rem 1rem;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: .5rem;
+    transition: border-color .2s;
+  }
+  .list-item:hover { border-color: var(--gold); }
+  .list-item-name { font-size: .88rem; color: var(--white); }
+  .list-item-price { font-family: 'Bebas Neue', cursive; font-size: 1rem; color: var(--gold); white-space: nowrap; }
+
+  /* ── STUFFING ADDONS ── */
+  .addon-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem;
+    font-size: .82rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .addon-box strong { color: var(--white); }
+
+  /* ── LAVA / HOTPOT ── */
+  .highlight-item {
+    background: linear-gradient(135deg, #1e1200, #1a1a1a);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 1.1rem 1.4rem;
+  }
+  .highlight-item .item-name { color: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 4rem 1rem 3rem;
+    color: var(--border);
+    font-size: .75rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    border-top: 1px solid var(--border);
+    margin-top: 5rem;
+  }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .list-section { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo">FC Restaurant</div>
+  <div class="hero-sub">Full Menu &nbsp;·&nbsp; Dine In &nbsp;·&nbsp; Takeaway &nbsp;·&nbsp; Delivery</div>
+  <div class="hero-divider"></div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <a href="#pizza-classic">Pizza Classic</a>
+  <a href="#premium-pizza">Premium Pizza</a>
+  <a href="#pizza-special">Pizza Special</a>
+  <a href="#lava-pizza">Lava Pizza</a>
+  <a href="#rice-fusions">Rice Fusions</a>
+  <a href="#wings-tenders">Wings & Tenders</a>
+  <a href="#hotpot">Hotpot</a>
+  <a href="#appetizers">Appetizers</a>
+  <a href="#wraps">Oozing Wraps</a>
+  <a href="#bread-fusion">FC Bread Fusion</a>
+  <a href="#chicken-fusion">Chicken Fusion</a>
+  <a href="#sandwiches">Sandwiches</a>
+  <a href="#fries">Fries Spot</a>
+  <a href="#crispy-chicken">Crispy Fried Chicken</a>
+  <a href="#dessert">Dessert Lobby</a>
+  <a href="#burgers">Classic Burger</a>
+  <a href="#beef-smash">Beef Smash Madness</a>
+  <a href="#pasta">Pasta Fever</a>
+  <a href="#drinks">Drinks</a>
+</nav>
+
+<div class="container">
+
+  <!-- ══════════════════════════════════
+       PIZZA CLASSIC
+  ══════════════════════════════════ -->
+  <section class="chapter" id="pizza-classic">
+    <div class="chapter-header"><div class="chapter-title">Pizza Classic</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">Chicken Tikka</div>
+        <div class="item-desc">Topped with Sauce, Cheese, Chicken and Onion</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Fajita Retro</div>
+        <div class="item-desc">Topped with Sauce, Cheese, Chicken, Capsicum and Onion</div>
+      </div>
+      <div class="item">
+        <div class="item-name">BBQ Magic</div>
+        <div class="item-desc">Topped with Sauce, Cheese, Chicken and BBQ Sauce</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Tex Max</div>
+        <div class="item-desc">Topped with Sauce, Cheese, Chicken, Capsicum, Jalapeños, Onion</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Chicken Blaster</div>
+        <div class="item-desc">Topped with Sauce, Cheese, Chicken, Capsicum, Olive and Sausages</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Special Vegetable</div>
+        <div class="item-desc">Topped with Pasta, Cheese, Veggies & Peri Peri Sauce</div>
+      </div>
+    </div>
+    <!-- Shared tiered pricing for Pizza Classic -->
+    <div class="item" style="margin-top:1rem;">
+      <div class="item-name" style="color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;">Size Pricing — Pizza Classic</div>
+      <div class="tier-row">
+        <div class="tier"><div class="tier-label">Small</div><div class="tier-price">450</div></div>
+        <div class="tier"><div class="tier-label">Medium</div><div class="tier-price">850</div></div>
+        <div class="tier"><div class="tier-label">Large</div><div class="tier-price">1200</div></div>
+        <div class="tier"><div class="tier-label">XL</div><div class="tier-price">1500</div></div>
+        <div class="tier"><div class="tier-label">Party</div><div class="tier-price">1800</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       PREMIUM PIZZA
+  ══════════════════════════════════ -->
+  <section class="chapter" id="premium-pizza">
+    <div class="chapter-header"><div class="chapter-title">Premium Pizza</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">Kabab Feast</div>
+        <div class="item-desc">Topped with Kabab, Cheese, Veggie & FC Sauces</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Alfredo Fusion</div>
+        <div class="item-desc">Topped with Cream Base, Chicken Cheese & Veggie</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Topping Blast</div>
+        <div class="item-desc">Topped with Pasta Base, all Topping Sauces and Cheese</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Popping Kabab</div>
+        <div class="item-desc">Edges Filled with Kabab, Cheese, Veggies and Sauces</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Cheese Pepperoni</div>
+        <div class="item-desc">Pizza Sauce, Cheese, Beef Pepperoni</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Pepperoni Fusion</div>
+        <div class="item-desc">Topped with Sauce, Cheese, Beef & Chicken Pepperoni and Sausages</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Dynamite Kick</div>
+        <div class="item-desc">Spicy Sauce, Tomatoes, Chicken, Jalapeños, Mushroom and Topped Dynamite Sauce</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Pepperoni Classic</div>
+        <div class="item-desc">Topped with Chicken Pepperoni, Veggies, Cheese and Pizza Sauce</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Paneer Punch</div>
+        <div class="item-desc">Topping with Sauce, Cheese, Paneer and All Veggies</div>
+      </div>
+    </div>
+    <div class="item" style="margin-top:1rem;">
+      <div class="item-name" style="color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;">Size Pricing — Premium Pizza</div>
+      <div class="tier-row">
+        <div class="tier"><div class="tier-label">Medium</div><div class="tier-price">1100</div></div>
+        <div class="tier"><div class="tier-label">Large</div><div class="tier-price">1500</div></div>
+        <div class="tier"><div class="tier-label">XL</div><div class="tier-price">1850</div></div>
+        <div class="tier"><div class="tier-label">Party</div><div class="tier-price">2300</div></div>
+      </div>
+    </div>
+
+    <!-- Stuffing Addons -->
+    <div class="addon-box" style="margin-top:1rem;">
+      <strong>Stuff My Pizza Edges — Sauces & Cheese Stuffing</strong><br>
+      Small / Medium / Large: <span class="badge">200</span> &nbsp;
+      X-Large: <span class="badge">300</span> &nbsp;
+      Party Size: <span class="badge">300</span><br>
+      Extra Topping Small & Medium: <span class="badge">100</span> &nbsp;
+      Extra Topping Large & XL: <span class="badge">150</span> &nbsp;
+      Party Size: <span class="badge">250</span>
+    </div>
+    <div class="addon-box" style="margin-top:.6rem;">
+      <strong>Kabab & Cheese Stuffing</strong><br>
+      Large: <span class="badge">400</span> &nbsp;
+      Extra Large: <span class="badge">400</span> &nbsp;
+      Party Size: <span class="badge">450</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       PIZZA SPECIAL
+  ══════════════════════════════════ -->
+  <section class="chapter" id="pizza-special">
+    <div class="chapter-header"><div class="chapter-title">Pizza Special</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">FC Majestic</div>
+        <div class="item-desc">Topped with Sauce, Cheese, Chicken, Olive & FC Sauce</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Spicy Ranch</div>
+        <div class="item-desc">Topped with Sauce, Cheese, Chicken, Capsicum and Onion</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Creamy Tikka</div>
+        <div class="item-desc">Topped with Base Ranch Sauce, Veggie, Chicken</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Peri Peri</div>
+        <div class="item-desc">Topped with Sauce, Cheese, Chicken and Peri Peri Sauce</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Cheese Margrita</div>
+        <div class="item-desc">Double Layered Cheesed Topped, with Onion, Chicken</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Malai Boti</div>
+        <div class="item-desc">Topped with Cream Sauce, Malai Boti, Capsicum, Onion</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Chicago Bulls</div>
+        <div class="item-desc">Topped with FC Sauce, Cheese, Chicken, Mushroom, Onion</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Miami Beast</div>
+        <div class="item-desc">Topped with Garlic Sauce, Cheese, Chicken, Capsicum, Onion, Olives</div>
+      </div>
+    </div>
+    <div class="item" style="margin-top:1rem;">
+      <div class="item-name" style="color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;">Size Pricing — Pizza Special</div>
+      <div class="tier-row">
+        <div class="tier"><div class="tier-label">Small</div><div class="tier-price">500</div></div>
+        <div class="tier"><div class="tier-label">Medium</div><div class="tier-price">900</div></div>
+        <div class="tier"><div class="tier-label">Large</div><div class="tier-price">1300</div></div>
+        <div class="tier"><div class="tier-label">XL</div><div class="tier-price">1500</div></div>
+        <div class="tier"><div class="tier-label">Party</div><div class="tier-price">1900</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       LAVA PIZZA
+  ══════════════════════════════════ -->
+  <section class="chapter" id="lava-pizza">
+    <div class="chapter-header"><div class="chapter-title">Lava Pizza</div></div>
+    <div class="grid-2">
+      <div class="highlight-item item">
+        <div class="item-name">Creamy Beast</div>
+        <div class="tier-row" style="margin-top:.5rem;">
+          <div class="tier"><div class="tier-label">Medium</div><div class="tier-price">1400</div></div>
+          <div class="tier"><div class="tier-label">Large</div><div class="tier-price">1750</div></div>
+        </div>
+      </div>
+      <div class="highlight-item item">
+        <div class="item-name">Spicy Kick</div>
+        <div class="tier-row" style="margin-top:.5rem;">
+          <div class="tier"><div class="tier-label">Medium</div><div class="tier-price">1400</div></div>
+          <div class="tier"><div class="tier-label">Large</div><div class="tier-price">1750</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="addon-box" style="margin-top:.8rem;">
+      <strong>Add On:</strong> Mayo Garlic Sauce, Ranch, Peri Peri, FC Sauce, Salsa Sauce &nbsp;<span class="badge">50</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       RICE FUSIONS
+  ══════════════════════════════════ -->
+  <section class="chapter" id="rice-fusions">
+    <div class="chapter-header"><div class="chapter-title">Rice Fusions</div></div>
+    <div class="list-section">
+      <div class="list-item"><span class="list-item-name">Turkish Rice Bowl</span><span class="list-item-price">RS: 999</span></div>
+      <div class="list-item"><span class="list-item-name">Korean Rice Bowl</span><span class="list-item-price">RS: 999</span></div>
+      <div class="list-item"><span class="list-item-name">Shawarma Rice Bowl</span><span class="list-item-price">RS: 799</span></div>
+      <div class="list-item"><span class="list-item-name">Dynamite Rice Bowl</span><span class="list-item-price">RS: 799</span></div>
+      <div class="list-item"><span class="list-item-name">Singaporean Rice Bowl</span><span class="list-item-price">RS: 899</span></div>
+      <div class="list-item"><span class="list-item-name">Classic Arabic Rice Bowl</span><span class="list-item-price">RS: 1100</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       WINGS & TENDERS
+  ══════════════════════════════════ -->
+  <section class="chapter" id="wings-tenders">
+    <div class="chapter-header"><div class="chapter-title">Wings &amp; Tenders</div></div>
+    <div class="list-section">
+      <div class="list-item"><span class="list-item-name">Thai Sweet Wings (6 pcs)</span><span class="list-item-price">RS: 600</span></div>
+      <div class="list-item"><span class="list-item-name">Simple Baked Wings (6 pcs)</span><span class="list-item-price">RS: 500</span></div>
+      <div class="list-item"><span class="list-item-name">Baked BBQ Wings (6 pcs)</span><span class="list-item-price">RS: 500</span></div>
+      <div class="list-item"><span class="list-item-name">Crispy Fried Wings (6 pcs)</span><span class="list-item-price">RS: 500</span></div>
+      <div class="list-item"><span class="list-item-name">Peri Peri Tenders (4 pcs)</span><span class="list-item-price">RS: 550</span></div>
+      <div class="list-item"><span class="list-item-name">Ranch Tenders (4 pcs)</span><span class="list-item-price">RS: 550</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       HOTPOT
+  ══════════════════════════════════ -->
+  <section class="chapter" id="hotpot">
+    <div class="chapter-header"><div class="chapter-title">Hotpot</div></div>
+    <div class="highlight-item item" style="max-width:460px;">
+      <div class="item-name">Chinese Hotpot</div>
+      <div class="item-desc">Sausage, Corn, Momos, Mushroom, Noodle</div>
+      <div class="tier-row" style="margin-top:.6rem;">
+        <div class="tier"><div class="tier-label">Small Pot</div><div class="tier-price">900</div></div>
+        <div class="tier"><div class="tier-label">Large Pot</div><div class="tier-price">1500</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       APPETIZERS
+  ══════════════════════════════════ -->
+  <section class="chapter" id="appetizers">
+    <div class="chapter-header"><div class="chapter-title">Appetizers</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">Cheese Garlic Bread (4 Pcs)</div>
+        <div class="item-desc">Bread topped with garlic butter and cheese</div>
+        <div class="item-price">RS: 349</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Mozzarella Cheese Sticks (4 Pcs)</div>
+        <div class="item-desc">Mozzarella sticks served with red chilli sauce</div>
+        <div class="item-price">RS: 450</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Chicken Nuggets (6 Pcs)</div>
+        <div class="item-desc">Crispy, Juicy mild spicy nuggets</div>
+        <div class="item-price">RS: 499</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Pizza Roll</div>
+        <div class="item-desc">Baked Roll stuffed with Chicken cheese and sauces</div>
+        <div class="item-price">RS: 450</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Peri Bites (6 Pcs)</div>
+        <div class="item-desc">Stuffed with chicken sauce and cheese</div>
+        <div class="item-price">RS: 500</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Quesadilla</div>
+        <div class="item-desc">Tartilla stuffed with sauces, chicken cheese</div>
+        <div class="item-price">RS: 549</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Mexican Tacos</div>
+        <div class="item-desc">Filled with chicken and cheese served spicy salsa sauce</div>
+        <div class="item-price">RS: 799</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       OOZING WRAPS
+  ══════════════════════════════════ -->
+  <section class="chapter" id="wraps">
+    <div class="chapter-header"><div class="chapter-title">Oozing Wraps</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">Crispy Chicken Wrap 10"</div>
+        <div class="item-desc">Light flavored with some traditional ingredients</div>
+        <div class="item-price">RS: 450</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Afghan Wrap 10"</div>
+        <div class="item-desc">Light flavored with some traditional ingredients</div>
+        <div class="item-price">RS: 480</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Nashville Spicy Wrap 10"</div>
+        <div class="item-desc">Spicy chicken wrapped with tangy sauce</div>
+        <div class="item-price">RS: 599</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Arabic Salsa Wrap 10"</div>
+        <div class="item-desc">Light flavored with some traditional ingredients</div>
+        <div class="item-price">RS: 699</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FC BREAD FUSION
+  ══════════════════════════════════ -->
+  <section class="chapter" id="bread-fusion">
+    <div class="chapter-header"><div class="chapter-title">FC Bread Fusion</div></div>
+    <div class="list-section">
+      <div class="list-item"><span class="list-item-name">Crisscross</span><span class="list-item-price">RS: 700</span></div>
+      <div class="list-item"><span class="list-item-name">Stuffed Bread</span><span class="list-item-price">RS: 900</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CHICKEN FUSION
+  ══════════════════════════════════ -->
+  <section class="chapter" id="chicken-fusion">
+    <div class="chapter-header"><div class="chapter-title">Chicken Fusion</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">Crispy Baked Chicken</div>
+        <div class="item-desc">Coated chicken baked with mozzarella Cheese</div>
+        <div class="item-price">RS: 499</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Chicken Hotshot (6 Pcs)</div>
+        <div class="item-desc">Crispy and juicy fried hotshots</div>
+        <div class="item-price">RS: 500</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Thai Sweet Chilli</div>
+        <div class="item-desc">Chicken dipped in sweetness and tanginess</div>
+        <div class="item-price">RS: 700</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Chicken Dynamite</div>
+        <div class="item-desc">Chicken coated in tangy dynamite sauce</div>
+        <div class="item-price">RS: 650</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       SPECIAL SANDWICHES
+  ══════════════════════════════════ -->
+  <section class="chapter" id="sandwiches">
+    <div class="chapter-header"><div class="chapter-title">Special Sandwiches</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">FC Cheese Sandwich</div>
+        <div class="item-desc">Layered with chicken, cheese and sauces</div>
+        <div class="item-price">RS: 450</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Grilled Club Sandwich</div>
+        <div class="item-desc">Layered with chicken, egg and sauces</div>
+        <div class="item-price">RS: 550</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Vegetable Cheese Sandwich</div>
+        <div class="item-desc">Filled with veggies</div>
+        <div class="item-price">RS: 450</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Malai Club Sandwich</div>
+        <div class="item-desc">Sauces and Cheese</div>
+        <div class="item-price">RS: 600</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FRIES SPOT
+  ══════════════════════════════════ -->
+  <section class="chapter" id="fries">
+    <div class="chapter-header"><div class="chapter-title">Fries Spot</div></div>
+    <div class="list-section">
+      <div class="list-item"><span class="list-item-name">Plain Fries</span><span class="list-item-price">RS: 200</span></div>
+      <div class="list-item"><span class="list-item-name">Mayo Garlic Fries</span><span class="list-item-price">RS: 280</span></div>
+      <div class="list-item"><span class="list-item-name">Nashville Loaded Fries</span><span class="list-item-price">RS: 599</span></div>
+      <div class="list-item"><span class="list-item-name">Pizza Fries</span><span class="list-item-price">RS: 650</span></div>
+      <div class="list-item"><span class="list-item-name">Mashroom Classic Fries</span><span class="list-item-price">RS: 600</span></div>
+      <div class="list-item"><span class="list-item-name">Fajita Fries</span><span class="list-item-price">RS: 600</span></div>
+      <div class="list-item"><span class="list-item-name">Baked Pepperoni Punch</span><span class="list-item-price">RS: 700</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CRISPY FRIED CHICKEN
+  ══════════════════════════════════ -->
+  <section class="chapter" id="crispy-chicken">
+    <div class="chapter-header"><div class="chapter-title">Crispy Fried Chicken</div></div>
+    <div class="list-section">
+      <div class="list-item"><span class="list-item-name">02 Pcs Chicken With Fries</span><span class="list-item-price">RS: 599</span></div>
+      <div class="list-item"><span class="list-item-name">04 Pcs Chicken With Fries</span><span class="list-item-price">RS: 1100</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       DESSERT LOBBY
+  ══════════════════════════════════ -->
+  <section class="chapter" id="dessert">
+    <div class="chapter-header"><div class="chapter-title">Dessert Lobby</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">Traditional Kunafa</div>
+        <div class="item-desc">Loaded with Cheese and Sauce, Sugar Syrup</div>
+        <div class="item-price">RS: 1250</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Nutella Kunafa Heaven</div>
+        <div class="item-desc">Stuffed with sauce cheese and topped with Nutella</div>
+        <div class="item-price">RS: 1399</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Lotus Kunafa Punch</div>
+        <div class="item-desc">Stuffed with sauce cheese and topped with Lotus Spread</div>
+        <div class="item-price">RS: 1399</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Pistachio Dubai Heaven Kunafa</div>
+        <div class="item-desc">Stuffed with sauce cheese and topped with Pistachio Sauce</div>
+        <div class="item-price">RS: 1599</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Raffelo Rocher Classic</div>
+        <div class="item-price">RS: 1900</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Lava Cake</div>
+        <div class="item-price">RS: 400</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Hot Brownie Bowl with Ice Cream</div>
+        <div class="item-price">RS: 600</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CLASSIC BURGER
+  ══════════════════════════════════ -->
+  <section class="chapter" id="burgers">
+    <div class="chapter-header"><div class="chapter-title">Classic Burger</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">Zinger 0.2</div>
+        <div class="item-desc">Layered with chicken, Mayo, Cheese and Sauce</div>
+        <div class="item-price">RS: 500</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Classic Mighty Burger</div>
+        <div class="item-desc">Double layered with chicken sauce and cheese</div>
+        <div class="item-price">RS: 650</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Fat Bomb Blast</div>
+        <div class="item-desc">Layered with chicken mozzarella stick and sauce</div>
+        <div class="item-price">RS: 699</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Veg Classic</div>
+        <div class="item-desc">Chicken coated in tangy dynamite sauce</div>
+        <div class="item-price">RS: 350</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       BEEF SMASH MADNESS
+  ══════════════════════════════════ -->
+  <section class="chapter" id="beef-smash">
+    <div class="chapter-header"><div class="chapter-title">Beef Smash Madness</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">Classic Beef Smash</div>
+        <div class="item-price">RS: 799</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Jalapeño Beef Kick</div>
+        <div class="item-price">RS: 799</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Smokey Barbecue</div>
+        <div class="item-price">RS: 799</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Mashroom Majesty</div>
+        <div class="item-price">RS: 900</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       PASTA FEVER
+  ══════════════════════════════════ -->
+  <section class="chapter" id="pasta">
+    <div class="chapter-header"><div class="chapter-title">Pasta Fever</div></div>
+    <div class="grid-2">
+      <div class="item">
+        <div class="item-name">Vegetable Pasta</div>
+        <div class="tier-row">
+          <div class="tier"><div class="tier-label">Small</div><div class="tier-price">—</div></div>
+          <div class="tier"><div class="tier-label">Large</div><div class="tier-price">—</div></div>
+        </div>
+        <div class="item-price" style="font-size:.85rem;color:var(--muted);">(price on board)</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Oven Baked Pasta</div>
+        <div class="tier-row">
+          <div class="tier"><div class="tier-label">Small</div><div class="tier-price">499</div></div>
+          <div class="tier"><div class="tier-label">Large</div><div class="tier-price">845</div></div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-name">White Sauce Pasta</div>
+        <div class="tier-row">
+          <div class="tier"><div class="tier-label">Small</div><div class="tier-price">599</div></div>
+          <div class="tier"><div class="tier-label">Large</div><div class="tier-price">749</div></div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-name">Vegetable Chowmin</div>
+        <div class="item-price">RS: 699</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Chicken Chowmin</div>
+        <div class="item-price">RS: 749</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Chicken Lasagna</div>
+        <div class="item-price">RS: 999</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Alfredo Pasta</div>
+        <div class="item-price">RS: 999</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       DRINKS
+  ══════════════════════════════════ -->
+  <section class="chapter" id="drinks">
+    <div class="chapter-header"><div class="chapter-title">Drinks &amp; Beverages</div></div>
+
+    <!-- Latte -->
+    <h3 style="font-family:'Bebas Neue';letter-spacing:.15em;color:var(--muted);font-size:1rem;margin-bottom:.8rem;">Latte (Special)</h3>
+    <div class="list-section" style="margin-bottom:1.5rem;">
+      <div class="list-item"><span class="list-item-name">Caramel Latte</span><span class="list-item-price">RS: 500</span></div>
+      <div class="list-item"><span class="list-item-name">Spanish Latte</span><span class="list-item-price">RS: 500</span></div>
+    </div>
+
+    <!-- Frappe -->
+    <h3 style="font-family:'Bebas Neue';letter-spacing:.15em;color:var(--muted);font-size:1rem;margin-bottom:.8rem;">Frappe (New Edition)</h3>
+    <div class="list-section" style="margin-bottom:1.5rem;">
+      <div class="list-item"><span class="list-item-name">Vanilla Frappe</span><span class="list-item-price">RS: 800</span></div>
+      <div class="list-item"><span class="list-item-name">Caramel Frappe</span><span class="list-item-price">RS: 800</span></div>
+    </div>
+
+    <!-- Hot Section -->
+    <h3 style="font-family:'Bebas Neue';letter-spacing:.15em;color:var(--muted);font-size:1rem;margin-bottom:.8rem;">Hot Section</h3>
+    <div class="list-section" style="margin-bottom:1.5rem;">
+      <div class="list-item"><span class="list-item-name">Black Coffee</span><span class="list-item-price">RS: 150</span></div>
+      <div class="list-item"><span class="list-item-name">Green Tea</span><span class="list-item-price">RS: 100</span></div>
+      <div class="list-item"><span class="list-item-name">Caramel Hot</span><span class="list-item-price">RS: 350</span></div>
+      <div class="list-item"><span class="list-item-name">Cappuccino (Speciality)</span><span class="list-item-price">RS: 300</span></div>
+    </div>
+
+    <!-- Spirtzers -->
+    <h3 style="font-family:'Bebas Neue';letter-spacing:.15em;color:var(--muted);font-size:1rem;margin-bottom:.8rem;">Spirtzers</h3>
+    <div class="list-section" style="margin-bottom:1.5rem;">
+      <div class="list-item"><span class="list-item-name">Fresh Lime</span><span class="list-item-price">RS: 400</span></div>
+      <div class="list-item"><span class="list-item-name">Blue Lagoon</span><span class="list-item-price">RS: 400</span></div>
+      <div class="list-item"><span class="list-item-name">Shark Tank</span><span class="list-item-price">RS: 400</span></div>
+      <div class="list-item"><span class="list-item-name">Ocean Blue</span><span class="list-item-price">RS: 400</span></div>
+      <div class="list-item"><span class="list-item-name">Berry Punch</span><span class="list-item-price">RS: 400</span></div>
+      <div class="list-item"><span class="list-item-name">Green Apple</span><span class="list-item-price">RS: 400</span></div>
+      <div class="list-item"><span class="list-item-name">Mango</span><span class="list-item-price">RS: 400</span></div>
+    </div>
+
+    <!-- Milk Shakes -->
+    <h3 style="font-family:'Bebas Neue';letter-spacing:.15em;color:var(--muted);font-size:1rem;margin-bottom:.8rem;">Milk Shakes</h3>
+    <div class="list-section" style="margin-bottom:1.5rem;">
+      <div class="list-item"><span class="list-item-name">Vanilla</span><span class="list-item-price">RS: 500</span></div>
+      <div class="list-item"><span class="list-item-name">Chocolate</span><span class="list-item-price">RS: 500</span></div>
+      <div class="list-item"><span class="list-item-name">Nutella</span><span class="list-item-price">RS: 550</span></div>
+      <div class="list-item"><span class="list-item-name">Blue Berry</span><span class="list-item-price">RS: 500</span></div>
+      <div class="list-item"><span class="list-item-name">Strawberry</span><span class="list-item-price">RS: 500</span></div>
+    </div>
+
+    <!-- Beverages -->
+    <h3 style="font-family:'Bebas Neue';letter-spacing:.15em;color:var(--muted);font-size:1rem;margin-bottom:.8rem;">Beverages</h3>
+    <div class="list-section">
+      <div class="list-item"><span class="list-item-name">345 ML (Cold Drink)</span><span class="list-item-price">RS: 100</span></div>
+      <div class="list-item"><span class="list-item-name">500 ML (Cold Drink)</span><span class="list-item-price">RS: 120</span></div>
+      <div class="list-item"><span class="list-item-name">1 Litre (Cold Drink)</span><span class="list-item-price">RS: 180</span></div>
+      <div class="list-item"><span class="list-item-name">1.5 Litre (Cold Drink)</span><span class="list-item-price">RS: 250</span></div>
+      <div class="list-item"><span class="list-item-name">Water (Small)</span><span class="list-item-price">RS: 80</span></div>
+      <div class="list-item"><span class="list-item-name">Water (Large)</span><span class="list-item-price">RS: 120</span></div>
+      <div class="list-item"><span class="list-item-name">Sting (Small)</span><span class="list-item-price">RS: 120</span></div>
+      <div class="list-item"><span class="list-item-name">Sting 500ml</span><span class="list-item-price">RS: 150</span></div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<footer>
+  &copy; FC Restaurant &nbsp;·&nbsp; All prices in PKR &nbsp;·&nbsp; Subject to change without notice
+</footer>
+
+</body>
+</html>
